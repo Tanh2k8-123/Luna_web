@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#FAF6EC"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#E3D7C3" stroke-width="2"/>
+  <path d="M18 14h9.5v2.2c-1.8.4-2.4 1.2-2.4 3.2v24.4c3.6-2.4 7.7-4.5 12.6-4.5 5.4 0 9.6 2.1 12.3 5.8-3.8-1.9-7.9-2.8-12.5-2.8-6.4 0-12.7 2.2-19.5 5.3v-1.2c2-.9 2.6-2.2 2.6-4.4V19.4c0-2-.6-2.8-2.6-3.2V14z" fill="#4A2E1F"/>
+  <path d="M23.2 46.1c5.8-4.8 11.4-7.4 17.2-7.4 4.3 0 8.1 1.7 11.2 5.4-4-2.2-7.9-3.1-12.3-3.1-5.6 0-11 2-16.1 5.1z" fill="url(#lunaGold)"/>
+  <defs>
+    <linearGradient id="lunaGold" x1="23" y1="45" x2="52" y2="41" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B0802F"/>
+      <stop offset=".55" stop-color="#D7AC5B"/>
+      <stop offset="1" stop-color="#E7C983"/>
+    </linearGradient>
+  </defs>
+</svg>
+
