@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="vi">
+<!-- Tạm chừa khoảng trống dưới đáy cho badge "Powered by Netlify" gói Free (để không che nút Đặt hàng / Mua ngay / Chatbot).
+     Khi nâng cấp gói trả phí hoặc tắt badge Netlify, chỉ cần đổi data-netlify-badge="off" trên thẻ <html> bên dưới. -->
+<html lang="vi" data-netlify-badge="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +34,9 @@
   --sale:#B8422B;
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --badge-h:0px;
 }
+html[data-netlify-badge="on"]{--badge-h:64px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
@@ -428,13 +432,13 @@ main{padding-block:clamp(16px,2.4vw,28px) clamp(44px,6vw,84px)}
 
 <style>
 /* ===== Footer (with Concept 3 Reversed Espresso Wordmark) ===== */
-footer{padding-block:28px;border-top:1px solid var(--line);background:var(--stone);color:var(--mut);font-size:14px}
+footer{padding:28px 0 calc(28px + var(--badge-h));border-top:1px solid var(--line);background:var(--stone);color:var(--mut);font-size:14px}
 .fbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 .fbrand{display:inline-flex;align-items:center;gap:12px}
 .fbadge{display:inline-flex;align-items:center;padding:5px 14px;border-radius:10px;background:var(--ink);color:#FAF6EC;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.01em}
 footer a{color:var(--ink);font-weight:600;text-decoration:none}
 footer a:hover{color:var(--gold-ink)}
-@media(max-width:760px){body.hasbar footer{padding-bottom:104px}}
+@media(max-width:760px){body.hasbar footer{padding-bottom:calc(104px + var(--badge-h))}}
 </style>
 <footer id="lien-he">
   <div class="wrap fbar">
@@ -461,7 +465,7 @@ footer a:hover{color:var(--gold-ink)}
 .lr{text-align:right;font-variant-numeric:tabular-nums}.lr b{display:block;font-size:15px;color:var(--gold-ink)}
 .rm{min-height:38px;padding:0 2px;border:0;background:none;color:var(--mut);font-size:13px;text-decoration:underline}
 .empty{padding:48px 8px;text-align:center}.empty svg{width:104px;margin:0 auto 16px}.empty p{margin-bottom:18px;color:var(--mut)}
-.dfoot{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.dfoot{padding:14px 20px calc(14px + var(--badge-h) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
 .ship p{margin-bottom:8px;font-size:13.5px;color:var(--ink)}.track{height:5px;margin-bottom:12px;overflow:hidden;border-radius:99px;background:var(--stone-deep)}
 .track i{display:block;height:100%;border-radius:inherit;background:var(--gold);transition:width .3s}
 .sum{margin:0 0 14px;font-variant-numeric:tabular-nums}.sum div{display:flex;justify-content:space-between;gap:12px;padding:2px 0;color:var(--mut)}.sum dd{margin:0;color:var(--ink);font-weight:500}
@@ -503,20 +507,33 @@ select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 
 .mbar,.pbar{display:none}
 @media(max-width:760px){
-  .mbar,.pbar{position:fixed;right:0;bottom:0;left:0;z-index:35;display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff;box-shadow:0 -10px 30px rgba(74,46,31,.09);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+  .pfoot{padding-bottom:calc(14px + var(--badge-h) + env(safe-area-inset-bottom,0px))}
+  .mbar,.pbar{position:fixed;right:0;bottom:0;left:0;z-index:35;display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px + var(--badge-h) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff;box-shadow:0 -10px 30px rgba(74,46,31,.09);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
   .mbar.on,.pbar.on{transform:none;visibility:visible;transition:transform .3s}
   .pbar .btn{flex:1;padding:0 10px;font-size:14.5px;border-radius:12px}
-  body.hasbar .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  body.hasbar .toast{bottom:calc(88px + var(--badge-h) + env(safe-area-inset-bottom,0px))}
 }
 .mcart{position:relative;display:grid;flex:none;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink)}.mcart svg{width:20px;height:20px}
 .mcart b{position:absolute;top:-4px;right:-4px;display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--gold-cta);color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
 .mtot{flex:1;line-height:1.25}.mtot small{display:block;font-size:12.5px;color:var(--mut)}.mtot b{font-size:17.5px;color:var(--gold-ink);font-variant-numeric:tabular-nums}
 .mbar .btn{flex:none;padding:0 22px;border-radius:12px}
 
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:8px 8px 8px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;box-shadow:0 14px 40px rgba(54,32,21,.28);transform:translate(-50%,180%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--badge-h) + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:8px 8px 8px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;box-shadow:0 14px 40px rgba(54,32,21,.28);transform:translate(-50%,180%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
 .toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .3s}
 .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toast button{flex:none;min-height:38px;padding:0 15px;border:0;border-radius:999px;background:var(--gold);color:#fff;font-weight:600}
+
+/* ===== Đồng bộ vị trí Chatbot Luna với công tắc data-netlify-badge ===== */
+.luna-chat-root .luna-chat-launcher-wrap{bottom:calc(16px + var(--badge-h))}
+.luna-chat-root dialog.luna-chat-dialog{bottom:calc(80px + var(--badge-h));height:min(600px,calc(100dvh - 104px - var(--badge-h)))}
+@media(max-width:760px){
+  .luna-chat-root .luna-chat-launcher-wrap{bottom:calc(16px + var(--badge-h) + env(safe-area-inset-bottom,0px))}
+  body.hasbar .luna-chat-root .luna-chat-launcher-wrap{bottom:calc(82px + var(--badge-h) + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:640px){
+  html[data-netlify-badge="on"] .luna-chat-root dialog.luna-chat-dialog{inset:auto 8px calc(var(--badge-h) + 6px + env(safe-area-inset-bottom,0px)) 8px;width:calc(100vw - 16px);height:min(74dvh,calc(100dvh - 96px));border-radius:22px}
+  html[data-netlify-badge="off"] .luna-chat-root dialog.luna-chat-dialog{inset:auto 0 0 0;width:100vw;height:min(82dvh,calc(100dvh - 56px));border-radius:24px 24px 0 0;border-left:0;border-right:0;border-bottom:0}
+}
 
 .lb{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(28,18,12,.94);touch-action:pan-y}
 .lb img{max-width:min(94vw,960px);max-height:84vh;border-radius:10px;object-fit:contain;user-select:none}
